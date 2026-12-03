@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	hostcore "github.com/MalenkiySolovey/solovey-host/coreruntime"
-	"github.com/MalenkiySolovey/solovey-host/hostref"
+	hostcore "github.com/AviaryDevs/solovey-host/coreruntime"
+	"github.com/AviaryDevs/solovey-host/hostref"
 )
 
 // This adapter supplies deterministic provider effects and the owner's existing

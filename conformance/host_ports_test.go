@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	managementv1 "github.com/MalenkiySolovey/solovey-contracts/management/v1"
-	"github.com/MalenkiySolovey/solovey-host/componenthost/manifest"
-	"github.com/MalenkiySolovey/solovey-host/hostref"
-	"github.com/MalenkiySolovey/solovey-host/scheduler"
-	"github.com/MalenkiySolovey/solovey-host/secretref"
+	managementv1 "github.com/AviaryDevs/solovey-contracts/management/v1"
+	"github.com/AviaryDevs/solovey-host/componenthost/manifest"
+	"github.com/AviaryDevs/solovey-host/hostref"
+	"github.com/AviaryDevs/solovey-host/scheduler"
+	"github.com/AviaryDevs/solovey-host/secretref"
 )
 
 func TestPublicReferencesPreserveManagementValueShapes(t *testing.T) {

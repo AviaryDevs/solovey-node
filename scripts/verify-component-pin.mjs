@@ -5,11 +5,12 @@ import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {root,validateEnvironment} from './verify-host-pin.mjs'
+import {sourceReference} from './source-references.mjs'
 
 export function validatePin(pin){
  assert.equal(pin.schema,'solovey.component.consumer-pin/v1')
  assert.equal(pin.componentID,'observability-extra')
- assert.equal(pin.module,'github.com/MalenkiySolovey/solovey-component-observability-extra')
+ assert.equal(pin.module,sourceReference('component-observability-extra.module'))
  assert.match(pin.version,/^v\d+\.\d+\.\d+$/)
  for(const name of ['sourceCommit','sourceTree'])assert.match(pin[name],/^[a-f0-9]{40}$/)
  for(const name of ['moduleChecksum','goModChecksum'])assert.match(pin[name],/^h1:[A-Za-z0-9+/]{43}=$/)

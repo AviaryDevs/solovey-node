@@ -4,9 +4,9 @@ This repository contains independent conformance and shared-library qualificatio
 
 ## Shared sources
 
-- [Solovey Contracts](https://github.com/MalenkiySolovey/solovey-contracts) owns the `solovey.management/v1` schema, codec, generator and 115 golden management cases.
-- [Solovey Host](https://github.com/MalenkiySolovey/solovey-host) provides Local Host/Network Identity algorithms, declared component descriptors and capabilities, scheduled-job cancellation/drain and scoped secret/operation-reference values. Neutral audit and observation projections retain their existing JSON representation.
-- [Observability Extra](https://github.com/MalenkiySolovey/solovey-component-observability-extra) supplies the accepted real sampling Component lifecycle for finite fixture execution. Its immutable source is recorded in `host/COMPONENT_PIN.json`.
+- [Solovey Contracts](https://github.com/AviaryDevs/solovey-contracts) owns the `solovey.management/v1` schema, codec, generator and 115 golden management cases.
+- [Solovey Host](https://github.com/AviaryDevs/solovey-host) provides Local Host/Network Identity algorithms, declared component descriptors and capabilities, scheduled-job cancellation/drain and scoped secret/operation-reference values. Neutral audit and observation projections retain their existing JSON representation.
+- [Observability Extra](https://github.com/AviaryDevs/solovey-component-observability-extra) supplies the accepted real sampling Component lifecycle for finite fixture execution. Its immutable source is recorded in `host/COMPONENT_PIN.json`.
 
 Immutable module versions, source commits and normal Go checksums are recorded in `contracts/PIN.json` and `host/PIN.json`. The harness calls those public packages directly. Read-only fixtures are verified against the resolved modules; no Panel private implementation is imported.
 

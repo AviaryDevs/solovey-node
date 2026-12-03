@@ -1,16 +1,16 @@
 {
   "schema": "solovey.component.consumer-pin/v1",
   "componentID": "observability-extra",
-  "module": "github.com/MalenkiySolovey/solovey-component-observability-extra",
-  "version": "v0.1.0",
-  "sourceCommit": "bbfc097c9ab2bdeb0e071571f7593bcedee48126",
-  "sourceTree": "d06d77f857f0d340d55f1aee02d8d9b772853571",
-  "moduleChecksum": "h1:Qczg9jmPtsLQ5V/7hr8Wk5ErlR5E9OblzxcO4Gym2gM=",
-  "goModChecksum": "h1:wii8Hu093M9V5KqKNB1IYHtFxbJjHMXLgWzuC7huwiI=",
+  "module": "github.com/AviaryDevs/solovey-component-observability-extra",
+  "version": "v0.1.2",
+  "sourceCommit": "4bd11ff0fd6fddfc66356f53ce3132678e429f8b",
+  "sourceTree": "9effc26e8a966ac1b90213f1a4007a2df9e01804",
+  "moduleChecksum": "h1:XBZDsW+N+f6sgRL7/vjG4v2eLppKMwAvxNDBsQKgWs8=",
+  "goModChecksum": "h1:PCka0qZRh3KQMQCJ4qYujbxaGN/urF/5CH51NvagEBc=",
   "files": {
-    "component.go": "18b9fb4e9ffca2fd926d70478d8761dadf42bd0da675e4ea14199e0d8c37361d",
+    "component.go": "a13de832785d6301cea581a9cb679e71d0b16a176e63e6aa65fa35cbc59cb0c0",
     "component.json": "2078a51d7dd0b5f1737ad4d710f42c0f596aa40a340fcfd19e2f2ecdc23a2591",
-    "manifest.go": "45466e3f44d3299cfc2c17cac107b4cba6399e3aa52f28ce815f4d12a172de72",
-    "jobs/sampling.go": "47db63b31e367e9a06acc98c4f707a096baeae94ca43978b16e24663681994ec"
+    "manifest.go": "3ce8cf2487907dfcb948b289ebee7a03b269d6c3f918b95fae50d5981b9db89d",
+    "jobs/sampling.go": "c94dca28a963b4e4103c0cc43117c1936a356bc16ba480cec9d975e17c720dea"
   }
 }

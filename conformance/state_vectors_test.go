@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	wire "github.com/MalenkiySolovey/solovey-contracts/management/v1"
+	wire "github.com/AviaryDevs/solovey-contracts/management/v1"
 )
 
 // These are proof fixtures. No feature implementation, worker, process, storage
