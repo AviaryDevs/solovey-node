@@ -1,8 +1,8 @@
-github.com/MalenkiySolovey/solovey-component-observability-extra v0.1.0 h1:Qczg9jmPtsLQ5V/7hr8Wk5ErlR5E9OblzxcO4Gym2gM=
-github.com/MalenkiySolovey/solovey-component-observability-extra v0.1.0/go.mod h1:wii8Hu093M9V5KqKNB1IYHtFxbJjHMXLgWzuC7huwiI=
-github.com/MalenkiySolovey/solovey-contracts v1.0.1 h1:6ppOe1XckTKpIwIfvI/Bd9Z9uEPs9Woz4K0IBOeED5M=
-github.com/MalenkiySolovey/solovey-contracts v1.0.1/go.mod h1:2fPj6/IiP0jvioVnW2OKurqGPwilJ+gcXNs74aX1VcI=
-github.com/MalenkiySolovey/solovey-host v0.11.0 h1:3aS/lXMvn55HAQs6m8JU79KLToZX2jobs27QUOpr/j8=
-github.com/MalenkiySolovey/solovey-host v0.11.0/go.mod h1:BUYlv5O5C9TrMoulPD+aNflUfPccG7N9DAJilI3itXI=
+github.com/AviaryDevs/solovey-component-observability-extra v0.1.2 h1:XBZDsW+N+f6sgRL7/vjG4v2eLppKMwAvxNDBsQKgWs8=
+github.com/AviaryDevs/solovey-component-observability-extra v0.1.2/go.mod h1:PCka0qZRh3KQMQCJ4qYujbxaGN/urF/5CH51NvagEBc=
+github.com/AviaryDevs/solovey-contracts v1.0.2 h1:GI7m6Sir7gnGSZ9NnVPqXn3pq13b9CEM/h59GNR55C4=
+github.com/AviaryDevs/solovey-contracts v1.0.2/go.mod h1:/sD0TMlT8ySY/shQ+Cj4j8jxD/ZYzfXB0Z+pxaWngoU=
+github.com/AviaryDevs/solovey-host v0.12.10 h1:1q3jKjKbiK0tMFb8wRIozBh95oiGk05NkGpDj9tkKQ4=
+github.com/AviaryDevs/solovey-host v0.12.10/go.mod h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=
 github.com/robfig/cron/v3 v3.0.1 h1:WdRxkvbJztn8LMz/QEvLN5sBU+xKpSqwwUO1Pjr4qDs=
 github.com/robfig/cron/v3 v3.0.1/go.mod h1:eQICP3HwyT7UooqI/z+Ov+PtYAWygg1TEWWzGIFLtro=

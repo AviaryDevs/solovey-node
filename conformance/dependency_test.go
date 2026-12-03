@@ -13,22 +13,22 @@ import (
 	"testing"
 )
 
-const publicContractImport = "github.com/MalenkiySolovey/solovey-contracts/management/v1"
+const publicContractImport = "github.com/AviaryDevs/solovey-contracts/management/v1"
 
 func forbiddenProofImport(dependency string) bool {
 	publicHost := map[string]bool{
-		"github.com/MalenkiySolovey/solovey-host/coreruntime":            true,
-		"github.com/MalenkiySolovey/solovey-host/componenthost":          true,
-		"github.com/MalenkiySolovey/solovey-host/networkidentity":        true,
-		"github.com/MalenkiySolovey/solovey-host/hostref":                true,
-		"github.com/MalenkiySolovey/solovey-host/auditrecord":            true,
-		"github.com/MalenkiySolovey/solovey-host/observation":            true,
-		"github.com/MalenkiySolovey/solovey-host/operationref":           true,
-		"github.com/MalenkiySolovey/solovey-host/secretref":              true,
-		"github.com/MalenkiySolovey/solovey-host/scheduler":              true,
-		"github.com/MalenkiySolovey/solovey-host/componenthost/manifest": true,
+		"github.com/AviaryDevs/solovey-host/coreruntime":            true,
+		"github.com/AviaryDevs/solovey-host/componenthost":          true,
+		"github.com/AviaryDevs/solovey-host/networkidentity":        true,
+		"github.com/AviaryDevs/solovey-host/hostref":                true,
+		"github.com/AviaryDevs/solovey-host/auditrecord":            true,
+		"github.com/AviaryDevs/solovey-host/observation":            true,
+		"github.com/AviaryDevs/solovey-host/operationref":           true,
+		"github.com/AviaryDevs/solovey-host/secretref":              true,
+		"github.com/AviaryDevs/solovey-host/scheduler":              true,
+		"github.com/AviaryDevs/solovey-host/componenthost/manifest": true,
 	}[dependency]
-	componentFixture := dependency == "github.com/MalenkiySolovey/solovey-component-observability-extra" || dependency == "github.com/robfig/cron/v3"
+	componentFixture := dependency == "github.com/AviaryDevs/solovey-component-observability-extra" || dependency == "github.com/robfig/cron/v3"
 	if dependency != publicContractImport && !publicHost && !componentFixture && strings.Contains(strings.Split(dependency, "/")[0], ".") {
 		return true
 	}
@@ -38,13 +38,13 @@ func forbiddenProofImport(dependency string) bool {
 
 func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
 	for _, dependency := range []string{
-		"github.com/MalenkiySolovey/solovey-ui/internal/secrets",
-		"github.com/MalenkiySolovey/solovey-ui/service",
-		"github.com/MalenkiySolovey/solovey-ui/database",
-		"github.com/MalenkiySolovey/solovey-contracts/internal/private",
-		"github.com/MalenkiySolovey/solovey-host/internal/private",
-		"github.com/MalenkiySolovey/solovey-host/componentkit/telegram",
-		"github.com/MalenkiySolovey/solovey-component-observability-extra/internal/private",
+		"github.com/AviaryDevs/solovey-ui/internal/secrets",
+		"github.com/AviaryDevs/solovey-ui/service",
+		"github.com/AviaryDevs/solovey-ui/database",
+		"github.com/AviaryDevs/solovey-contracts/internal/private",
+		"github.com/AviaryDevs/solovey-host/internal/private",
+		"github.com/AviaryDevs/solovey-host/componentkit/telegram",
+		"github.com/AviaryDevs/solovey-component-observability-extra/internal/private",
 		"example.invalid/other-module", "net", "net/http", "os/exec", "database/sql", "syscall", "plugin",
 	} {
 		t.Run(dependency, func(t *testing.T) {
@@ -53,7 +53,7 @@ func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
 			}
 		})
 	}
-	for _, dependency := range []string{publicContractImport, "github.com/MalenkiySolovey/solovey-host/networkidentity", "github.com/MalenkiySolovey/solovey-host/hostref", "net/netip", "encoding/json", "testing"} {
+	for _, dependency := range []string{publicContractImport, "github.com/AviaryDevs/solovey-host/networkidentity", "github.com/AviaryDevs/solovey-host/hostref", "net/netip", "encoding/json", "testing"} {
 		if forbiddenProofImport(dependency) {
 			t.Fatalf("public/stdlib proof dependency denied: %s", dependency)
 		}
@@ -70,7 +70,7 @@ func TestNoPanelPrivateOrProductionRuntimeDependency(t *testing.T) {
 		t.Fatal(err)
 	}
 	var pin struct{ Module, Version string }
-	if err := json.Unmarshal(pinJSON, &pin); err != nil || pin.Module != "github.com/MalenkiySolovey/solovey-contracts" || pin.Version == "" {
+	if err := json.Unmarshal(pinJSON, &pin); err != nil || pin.Module != "github.com/AviaryDevs/solovey-contracts" || pin.Version == "" {
 		t.Fatal("missing accepted Contracts pin")
 	}
 	hostJSON, err := os.ReadFile("../host/PIN.json")
@@ -81,7 +81,7 @@ func TestNoPanelPrivateOrProductionRuntimeDependency(t *testing.T) {
 		Module, Version string
 		Dependencies    map[string]string
 	}
-	if err := json.Unmarshal(hostJSON, &hostPin); err != nil || hostPin.Module != "github.com/MalenkiySolovey/solovey-host" || hostPin.Version == "" {
+	if err := json.Unmarshal(hostJSON, &hostPin); err != nil || hostPin.Module != "github.com/AviaryDevs/solovey-host" || hostPin.Version == "" {
 		t.Fatal("missing accepted Host pin")
 	}
 	if len(hostPin.Dependencies) != 1 || hostPin.Dependencies["github.com/robfig/cron/v3"] != "v3.0.1" {
@@ -92,10 +92,10 @@ func TestNoPanelPrivateOrProductionRuntimeDependency(t *testing.T) {
 		t.Fatal(err)
 	}
 	var componentPin struct{ Module, Version string }
-	if err := json.Unmarshal(componentJSON, &componentPin); err != nil || componentPin.Module != "github.com/MalenkiySolovey/solovey-component-observability-extra" || componentPin.Version != "v0.1.0" {
+	if err := json.Unmarshal(componentJSON, &componentPin); err != nil || componentPin.Module != "github.com/AviaryDevs/solovey-component-observability-extra" || componentPin.Version != "v0.1.2" {
 		t.Fatal("unapproved component fixture source")
 	}
-	expected := "module github.com/MalenkiySolovey/solovey-node\n\ngo 1.26.10\n\nrequire (\n\t" + componentPin.Module + " " + componentPin.Version + "\n\t" + pin.Module + " " + pin.Version + "\n\t" + hostPin.Module + " " + hostPin.Version + "\n\tgithub.com/robfig/cron/v3 v3.0.1\n)\n"
+	expected := "module github.com/AviaryDevs/solovey-node\n\ngo 1.26.10\n\nrequire (\n\t" + componentPin.Module + " " + componentPin.Version + "\n\t" + pin.Module + " " + pin.Version + "\n\t" + hostPin.Module + " " + hostPin.Version + "\n\tgithub.com/robfig/cron/v3 v3.0.1\n)\n"
 	if strings.ReplaceAll(string(metadata), "\r\n", "\n") != expected {
 		t.Fatal("proof module gained unapproved dependency/toolchain/replace drift")
 	}

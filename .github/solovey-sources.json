@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "references": {
+    "component-observability-extra.module": "github.com/AviaryDevs/solovey-component-observability-extra",
+    "contracts.module": "github.com/AviaryDevs/solovey-contracts",
+    "contracts.repository": "AviaryDevs/solovey-contracts",
+    "host.module": "github.com/AviaryDevs/solovey-host",
+    "host.repository": "AviaryDevs/solovey-host",
+    "node.module": "github.com/AviaryDevs/solovey-node"
+  },
+  "registryProjectionSHA256": "8e24999dc0e0a10416ffebcb0a7f9a520702dc405788fde0755e64d0c5de270e"
+}

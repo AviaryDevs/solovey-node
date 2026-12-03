@@ -5,11 +5,12 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
+import {sourceReference} from './source-references.mjs'
 
 export const root=fileURLToPath(new URL('../',import.meta.url))
 const modfiles=['go.mod']
 const legacyShim=false
-const modulePath='github.com/MalenkiySolovey/solovey-contracts'
+const modulePath=sourceReference('contracts.module')
 const normalize=value=>value.replaceAll('\r\n','\n')
 const digest=value=>createHash('sha256').update(value).digest('hex')
 const read=(directory,name)=>normalize(fs.readFileSync(path.join(directory,name),'utf8'))
@@ -23,7 +24,7 @@ export function validateEnvironment(env) {
 
 export function validatePin(pin) {
   assert.equal(pin.schema,'solovey.contracts.consumer-pin/v1')
-  assert.equal(pin.canonicalRepository,'MalenkiySolovey/solovey-contracts','wrong schema source')
+  assert.equal(pin.canonicalRepository,sourceReference('contracts.repository'),'wrong schema source')
   assert.equal(pin.module,modulePath,'wrong module source')
   assert.match(pin.version,/^v\d+\.\d+\.\d+$/,'immutable semantic module version required')
   assert.match(pin.sourceCommit,/^[a-f0-9]{40}$/)

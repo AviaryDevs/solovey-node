@@ -5,7 +5,7 @@ Contracts module recorded in `contracts/PIN.json`. They support independent Node
 tests without requiring network access inside the Go harness.
 
 Schema, codec, generated types and generator are owned solely by
-`MalenkiySolovey/solovey-contracts`. This directory contains no editable schema,
+`AviaryDevs/solovey-contracts`. This directory contains no editable schema,
 implementation or second generator. Propose semantic changes in the canonical
 producer, qualify both consumers, and update the accepted module pin explicitly.
 

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	identity "github.com/MalenkiySolovey/solovey-host/networkidentity"
+	identity "github.com/AviaryDevs/solovey-host/networkidentity"
 )
 
 func TestSnapshotCanonicalFixtures(t *testing.T) {

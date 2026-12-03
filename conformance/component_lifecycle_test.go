@@ -7,11 +7,11 @@ import (
 	"sync/atomic"
 	"testing"
 
-	feature "github.com/MalenkiySolovey/solovey-component-observability-extra"
-	"github.com/MalenkiySolovey/solovey-host/componenthost"
-	"github.com/MalenkiySolovey/solovey-host/hostref"
-	"github.com/MalenkiySolovey/solovey-host/observation"
-	"github.com/MalenkiySolovey/solovey-host/scheduler"
+	feature "github.com/AviaryDevs/solovey-component-observability-extra"
+	"github.com/AviaryDevs/solovey-host/componenthost"
+	"github.com/AviaryDevs/solovey-host/hostref"
+	"github.com/AviaryDevs/solovey-host/observation"
+	"github.com/AviaryDevs/solovey-host/scheduler"
 	"github.com/robfig/cron/v3"
 )
 
