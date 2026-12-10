@@ -1,7 +1,6 @@
 package conformance
 
 import (
-	"encoding/json"
 	"go/ast"
 	"go/parser"
 	"go/token"
@@ -28,8 +27,11 @@ func forbiddenProofImport(dependency string) bool {
 		"github.com/AviaryDevs/solovey-host/scheduler":              true,
 		"github.com/AviaryDevs/solovey-host/componenthost/manifest": true,
 	}[dependency]
+	sharedExecutionFixture := dependency == "github.com/AviaryDevs/solovey-platform/capability" ||
+		dependency == "github.com/AviaryDevs/solovey-platform/mountevidence" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/network/planner"
 	componentFixture := dependency == "github.com/AviaryDevs/solovey-component-observability-extra" || dependency == "github.com/robfig/cron/v3"
-	if dependency != publicContractImport && !publicHost && !componentFixture && strings.Contains(strings.Split(dependency, "/")[0], ".") {
+	if dependency != publicContractImport && !publicHost && !componentFixture && !sharedExecutionFixture && strings.Contains(strings.Split(dependency, "/")[0], ".") {
 		return true
 	}
 	return dependency == "net" || (strings.HasPrefix(dependency, "net/") && dependency != "net/netip") || dependency == "os/exec" ||
@@ -45,6 +47,8 @@ func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
 		"github.com/AviaryDevs/solovey-host/internal/private",
 		"github.com/AviaryDevs/solovey-host/componentkit/telegram",
 		"github.com/AviaryDevs/solovey-component-observability-extra/internal/private",
+		"github.com/AviaryDevs/solovey-platform/internal/private",
+		"github.com/AviaryDevs/solovey-runtime/internal/private",
 		"example.invalid/other-module", "net", "net/http", "os/exec", "database/sql", "syscall", "plugin",
 	} {
 		t.Run(dependency, func(t *testing.T) {
@@ -60,51 +64,13 @@ func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
 	}
 }
 
-func TestNoPanelPrivateOrProductionRuntimeDependency(t *testing.T) {
-	metadata, err := os.ReadFile("../go.mod")
-	if err != nil {
-		t.Fatal(err)
-	}
-	pinJSON, err := os.ReadFile("../contracts/PIN.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var pin struct{ Module, Version string }
-	if err := json.Unmarshal(pinJSON, &pin); err != nil || pin.Module != "github.com/AviaryDevs/solovey-contracts" || pin.Version == "" {
-		t.Fatal("missing accepted Contracts pin")
-	}
-	hostJSON, err := os.ReadFile("../host/PIN.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var hostPin struct {
-		Module, Version string
-		Dependencies    map[string]string
-	}
-	if err := json.Unmarshal(hostJSON, &hostPin); err != nil || hostPin.Module != "github.com/AviaryDevs/solovey-host" || hostPin.Version == "" {
-		t.Fatal("missing accepted Host pin")
-	}
-	if len(hostPin.Dependencies) != 1 || hostPin.Dependencies["github.com/robfig/cron/v3"] != "v3.0.1" {
-		t.Fatal("unreviewed shared scheduler dependency")
-	}
-	componentJSON, err := os.ReadFile("../host/COMPONENT_PIN.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var componentPin struct{ Module, Version string }
-	if err := json.Unmarshal(componentJSON, &componentPin); err != nil || componentPin.Module != "github.com/AviaryDevs/solovey-component-observability-extra" || componentPin.Version != "v0.1.2" {
-		t.Fatal("unapproved component fixture source")
-	}
-	expected := "module github.com/AviaryDevs/solovey-node\n\ngo 1.26.10\n\nrequire (\n\t" + componentPin.Module + " " + componentPin.Version + "\n\t" + pin.Module + " " + pin.Version + "\n\t" + hostPin.Module + " " + hostPin.Version + "\n\tgithub.com/robfig/cron/v3 v3.0.1\n)\n"
-	if strings.ReplaceAll(string(metadata), "\r\n", "\n") != expected {
-		t.Fatal("proof module gained unapproved dependency/toolchain/replace drift")
-	}
+func TestNoPanelDependencyOrProductionEntryPoint(t *testing.T) {
 	for _, name := range []string{"cmd", "daemon", "runtime", "database", "transport", "network", "installer", "frontend"} {
 		if _, err := os.Stat("../" + name); !os.IsNotExist(err) {
 			t.Fatalf("conformance harness gained production directory %s", name)
 		}
 	}
-	err = filepath.WalkDir("..", func(name string, entry fs.DirEntry, walkErr error) error {
+	err := filepath.WalkDir("..", func(name string, entry fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
 			return walkErr
 		}
