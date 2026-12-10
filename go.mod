@@ -6,7 +6,7 @@ require (
 	github.com/AviaryDevs/solovey-component-observability-extra v0.1.2
 	github.com/AviaryDevs/solovey-contracts v1.0.2
 	github.com/AviaryDevs/solovey-host v0.12.11
-	github.com/AviaryDevs/solovey-platform v0.2.0
+	github.com/AviaryDevs/solovey-platform v0.2.1
 	github.com/AviaryDevs/solovey-runtime v0.1.0
 	github.com/robfig/cron/v3 v3.0.1
 )
