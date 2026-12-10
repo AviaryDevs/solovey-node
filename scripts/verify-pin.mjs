@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url'
 import {sourceReference} from './source-references.mjs'
 
 export const root=fileURLToPath(new URL('../',import.meta.url))
-const modfiles=['go.mod']
+const modfiles=['go.mod','go.extended.mod']
 const legacyShim=false
 const modulePath=sourceReference('contracts.module')
 const normalize=value=>value.replaceAll('\r\n','\n')

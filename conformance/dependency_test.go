@@ -29,6 +29,8 @@ func forbiddenProofImport(dependency string) bool {
 	}[dependency]
 	sharedExecutionFixture := dependency == "github.com/AviaryDevs/solovey-platform/capability" ||
 		dependency == "github.com/AviaryDevs/solovey-platform/mountevidence" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/config/rules" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/runtime" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/network/planner"
 	componentFixture := dependency == "github.com/AviaryDevs/solovey-component-observability-extra" || dependency == "github.com/robfig/cron/v3"
 	if dependency != publicContractImport && !publicHost && !componentFixture && !sharedExecutionFixture && strings.Contains(strings.Split(dependency, "/")[0], ".") {

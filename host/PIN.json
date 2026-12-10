@@ -2,10 +2,10 @@
   "schema": "solovey.host.consumer-pin/v1",
   "canonicalRepository": "AviaryDevs/solovey-host",
   "module": "github.com/AviaryDevs/solovey-host",
-  "version": "v0.12.11",
-  "sourceCommit": "a980895833f27a9707ff0426cbf39319b28f8709",
-  "sourceTree": "393f179a2f4f3d11416e59d49a468bb19410fc3b",
-  "moduleChecksum": "h1:suyWYsjCXJUEO9GVr4rEAvyVdz0D9DD8yRMO4ASJj4k=",
+  "version": "v0.12.12",
+  "sourceCommit": "bbc024eff9db6ca7de4351c59d9f6d8f8886536e",
+  "sourceTree": "d2772be136b61bd2126eb9a1d7590a870c4a0623",
+  "moduleChecksum": "h1:3xU45i8yj6I3iVGkKx8asmStcF9Eo2DMT6mJCW/RI1U=",
   "goModChecksum": "h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=",
   "fixturesSHA256": "ff83fc9c0b5a7d64d35d37ede09b530aafa07d3fe420e3e0bd055278c15b8eb3",
   "valuesSHA256": "1d4d7f29ba8c1f3c57fd2c66ee3423ea45efe3947686f5c53de753362b865a0c",
@@ -39,7 +39,8 @@
     "subscriptions/conversion",
     "subscriptions/clientfacts",
     "subscriptions/protocoldefaults",
-    "subscriptions/parseport"
+    "subscriptions/parseport",
+    "jsonvalue"
   ],
   "dependencies": {
     "github.com/robfig/cron/v3": "v3.0.1"
@@ -158,6 +159,10 @@
     "componenthost/catalog.go": "3067d0cf084ced1c58066c2979e43f92df4536185b654360b9e7d0a56ffecc09",
     "componenthost/management.go": "efaa6a67c521f668af271d2095403aed9aa2d7ceb80c2f6bc4308fd5a93c9092",
     "componenthost/management_test.go": "12e88d5818793750719a3d6f2dfa221df680e34c121990302b096ec2d5134f9f",
-    "componenthost/removal.go": "0ff1b0c5c55aaca5d867a4e944d3f44ffeafab00ebf46a0c9fbf3537d941327b"
+    "componenthost/removal.go": "0ff1b0c5c55aaca5d867a4e944d3f44ffeafab00ebf46a0c9fbf3537d941327b",
+    "jsonvalue/shape.go": "ff734f21a18b64eac684becacdba557a7084496467c96ceebfad86399f46c5ab",
+    "jsonvalue/shape_test.go": "a0b1ddfa4604f9627e262e40938897dc59ba7b2649a0bd186aaf0817042d9f8e",
+    "jsonvalue/strict.go": "9a4bd0e063b4054fc027356128025941df2dca42896eeaaa1e70bc62e423318f",
+    "jsonvalue/strict_test.go": "43f933c3737c4ba319e0c6334fb005c1852372cef1686bbb39a4df72d512f8a6"
   }
 }

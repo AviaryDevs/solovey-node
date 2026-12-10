@@ -1,0 +1,99 @@
+//go:build with_quic && with_grpc
+
+package conformance
+
+import (
+	"errors"
+	"testing"
+
+	"github.com/AviaryDevs/solovey-runtime/config/rules"
+	coreruntime "github.com/AviaryDevs/solovey-runtime/core/runtime"
+)
+
+func TestSharedCoreValidatesAppliesAndRecoversOneGeneration(t *testing.T) {
+	core := coreruntime.NewCore()
+	t.Cleanup(func() {
+		if err := core.Stop(); err != nil {
+			t.Error(err)
+		}
+	})
+	ctx := t.Context()
+
+	invalid := []byte(`{"route":{"rules":[{"type":"logical","mode":"and","rules":[]}]}}`)
+	var finding *rules.RuleConditionError
+	if err := core.Start(invalid); !errors.As(err, &finding) || finding.Finding.Code != "empty_logical_rule" || core.IsRunning() {
+		t.Fatalf("invalid desired state crossed the Runtime validation boundary: %v", err)
+	}
+	if status := core.RuntimeStatus(ctx); status.State != "stopped_by_error" || status.APIAvailable || status.Generation != "" {
+		t.Fatalf("failure leaked an active generation: %+v", status)
+	}
+
+	// Only Core's existing ephemeral loopback control socket is needed. No
+	// inbound, routed traffic, TUN, external DNS query or privileged operation.
+	config := []byte(`{
+		"log":{"disabled":true},
+		"outbounds":[
+			{"type":"direct","tag":"local-direct"},
+			{"type":"block","tag":"local-block"},
+			{"type":"selector","tag":"local-choice","outbounds":["local-direct","local-block"],"default":"local-block"}
+		],
+		"route":{"final":"local-choice"}
+	}`)
+	start := func() string {
+		t.Helper()
+		if err := core.Start(config); err != nil {
+			t.Fatal(err)
+		}
+		status := core.RuntimeStatus(ctx)
+		if status.State != "running" || !status.APIAvailable || status.Generation == "" || status.StartedAt <= 0 {
+			t.Fatalf("provider did not start its real control path: %+v", status)
+		}
+		view, err := core.Groups(ctx, status.Generation)
+		if err != nil || view.Generation != status.Generation || len(view.Groups) != 1 {
+			t.Fatalf("accepted generation lost its group: %+v %v", view, err)
+		}
+		group := view.Groups[0]
+		if group.Tag != "local-choice" || !group.Selectable || group.Selected != "local-block" || len(group.Items) != 2 {
+			t.Fatalf("provider did not compose the intended group: %+v", group)
+		}
+		return status.Generation
+	}
+	first := start()
+	if err := core.Start(config); !errors.Is(err, coreruntime.ErrAlreadyRunning) {
+		t.Fatalf("duplicate start lost the lifecycle fence: %v", err)
+	}
+	if err := core.AddOutbound([]byte(`{"type":"unsupported-fixture","tag":"rejected"}`)); err == nil {
+		t.Fatal("invalid update became observable")
+	}
+	if err := core.ValidateOutbound("rejected"); !errors.Is(err, coreruntime.ErrOutboundNotFound) {
+		t.Fatalf("invalid update acquired a resource: %v", err)
+	}
+	if err := core.AddOutbound([]byte(`{"type":"block","tag":"fixture-hot"}`)); err != nil {
+		t.Fatal(err)
+	}
+	if err := core.ValidateOutbound("fixture-hot"); err != nil {
+		t.Fatalf("applied config missing from the live provider: %v", err)
+	}
+	if err := core.RemoveOutbound("fixture-hot"); err != nil {
+		t.Fatal(err)
+	}
+	if err := core.ValidateOutbound("fixture-hot"); !errors.Is(err, coreruntime.ErrOutboundNotFound) {
+		t.Fatalf("removed config remains active: %v", err)
+	}
+	if status := core.RuntimeStatus(ctx); status.Generation != first {
+		t.Fatalf("hot apply changed Core generation: %+v", status)
+	}
+	if err := core.Stop(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := core.Groups(ctx, first); !errors.Is(err, coreruntime.ErrCoreUnavailable) {
+		t.Fatalf("stopped generation still readable: %v", err)
+	}
+	second := start()
+	if second == first {
+		t.Fatal("recovery reused a retired generation")
+	}
+	if _, err := core.Groups(ctx, first); !errors.Is(err, coreruntime.ErrStaleGeneration) {
+		t.Fatalf("retired Core generation remained addressable after recovery: %v", err)
+	}
+}

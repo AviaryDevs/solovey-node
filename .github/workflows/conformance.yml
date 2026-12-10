@@ -14,7 +14,22 @@ env:
 
 jobs:
   conformance:
-    runs-on: ubuntu-24.04
+    name: Conformance (${{ matrix.os }}, ${{ matrix.provider.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        provider:
+          - {name: Official, modfile: go.mod, sums: go.sum, tags: 'with_quic,with_grpc,with_utls,with_acme,with_gvisor,with_tailscale'}
+          - {name: Extended, modfile: go.extended.mod, sums: go.extended.sum, tags: 'shtorm_extended,with_quic,with_grpc,with_utls,with_acme,with_gvisor,with_tailscale,with_openconnect,with_openvpn'}
+    env:
+      CGO_ENABLED: '1'
+      CORE_MODFILE: ${{ matrix.provider.modfile }}
+      CORE_TAGS: ${{ matrix.provider.tags }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -28,6 +43,7 @@ jobs:
       - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6
         with:
           go-version-file: go.mod
+          cache-dependency-path: ${{ matrix.provider.sums }}
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
         with:
           node-version: '24.16.0'
@@ -38,19 +54,21 @@ jobs:
       - run: node --test scripts/verify-host-pin.test.mjs
       - run: node scripts/verify-component-pin.mjs
       - run: node --test scripts/verify-component-pin.test.mjs
-      - run: go mod verify
-      - run: node scripts/verify-shared-sources.mjs
+      - run: go mod verify -modfile="$CORE_MODFILE"
+      - run: node scripts/verify-shared-sources.mjs "$CORE_MODFILE" "$CORE_TAGS"
       - run: node --test scripts/verify-shared-sources.test.mjs
       - name: Verify registered package ownership
         run: |
-          go list -deps -test -json ./... > "$RUNNER_TEMP/minimal-go.json"
-          go list -deps -test -json -tags=with_observability_extra ./... > "$RUNNER_TEMP/selected-go.json"
+          go list -modfile="$CORE_MODFILE" -deps -test -race -json -tags "$CORE_TAGS" ./... > "$RUNNER_TEMP/minimal-go.json"
+          go list -modfile="$CORE_MODFILE" -deps -test -race -json -tags "$CORE_TAGS,with_observability_extra" ./... > "$RUNNER_TEMP/selected-go.json"
           node .tmp/source-registry/solovey/sync.mjs --check \
             --worktree "node=$(git rev-parse HEAD):$GITHUB_WORKSPACE"
           node .tmp/source-registry/solovey/sync.mjs --check \
             --go-graph "node=$RUNNER_TEMP/minimal-go.json" \
             --go-graph "node=$RUNNER_TEMP/selected-go.json"
-      - run: go test -race -count=1 ./...
-      - run: go test -race -count=1 -tags=with_observability_extra ./...
-      - run: go vet ./...
-      - run: go vet -tags=with_observability_extra ./...
+      - name: Real Core and Platform, with no component linked
+        run: go test -modfile="$CORE_MODFILE" -race -count=1 -timeout=5m -tags "$CORE_TAGS" ./...
+      - name: Same Core and Platform with Observability Extra selected
+        run: go test -modfile="$CORE_MODFILE" -race -count=1 -timeout=5m -tags "$CORE_TAGS,with_observability_extra" ./...
+      - run: go vet -modfile="$CORE_MODFILE" -tags "$CORE_TAGS" ./...
+      - run: go vet -modfile="$CORE_MODFILE" -tags "$CORE_TAGS,with_observability_extra" ./...
