@@ -17,6 +17,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: AviaryDevs/.github
+          ref: a6ad2df816de63f42d0ba488f63a6fcd3e2cc9aa
+          path: .tmp/source-registry
+          persist-credentials: false
       - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6
         with:
           go-version-file: go.mod
@@ -31,5 +39,18 @@ jobs:
       - run: node scripts/verify-component-pin.mjs
       - run: node --test scripts/verify-component-pin.test.mjs
       - run: go mod verify
+      - run: node scripts/verify-shared-sources.mjs
+      - run: node --test scripts/verify-shared-sources.test.mjs
+      - name: Verify registered package ownership
+        run: |
+          go list -deps -test -json ./... > "$RUNNER_TEMP/minimal-go.json"
+          go list -deps -test -json -tags=with_observability_extra ./... > "$RUNNER_TEMP/selected-go.json"
+          node .tmp/source-registry/solovey/sync.mjs --check \
+            --worktree "node=$(git rev-parse HEAD):$GITHUB_WORKSPACE"
+          node .tmp/source-registry/solovey/sync.mjs --check \
+            --go-graph "node=$RUNNER_TEMP/minimal-go.json" \
+            --go-graph "node=$RUNNER_TEMP/selected-go.json"
       - run: go test -race -count=1 ./...
+      - run: go test -race -count=1 -tags=with_observability_extra ./...
       - run: go vet ./...
+      - run: go vet -tags=with_observability_extra ./...

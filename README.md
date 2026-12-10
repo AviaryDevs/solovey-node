@@ -6,22 +6,26 @@ This repository contains independent conformance and shared-library qualificatio
 
 - [Solovey Contracts](https://github.com/AviaryDevs/solovey-contracts) owns the `solovey.management/v1` schema, codec, generator and 115 golden management cases.
 - [Solovey Host](https://github.com/AviaryDevs/solovey-host) provides Local Host/Network Identity algorithms, declared component descriptors and capabilities, scheduled-job cancellation/drain and scoped secret/operation-reference values. Neutral audit and observation projections retain their existing JSON representation.
+- [Solovey Platform](https://github.com/AviaryDevs/solovey-platform) supplies read-only Linux mount observation. [Solovey Runtime](https://github.com/AviaryDevs/solovey-runtime) supplies the real network plan, candidate fence and rollback checks. Both are independently resolved from `go.mod` and verified against `go.sum`.
 - [Observability Extra](https://github.com/AviaryDevs/solovey-component-observability-extra) supplies the accepted real sampling Component lifecycle for finite fixture execution. Its immutable source is recorded in `host/COMPONENT_PIN.json`.
 
 Immutable module versions, source commits and normal Go checksums are recorded in `contracts/PIN.json` and `host/PIN.json`. The harness calls those public packages directly. Read-only fixtures are verified against the resolved modules; no Panel private implementation is imported.
 
 ## Development
 
-Use Go 1.26.10, Node 24.16.0 and `GOWORK=off`:
+Use Go 1.26.11, Node 24.16.0 and `GOWORK=off`:
 
 ```text
 node scripts/verify-pin.mjs
 node scripts/verify-host-pin.mjs
 node scripts/verify-component-pin.mjs
-node --test scripts/verify-pin.test.mjs scripts/verify-host-pin.test.mjs scripts/verify-component-pin.test.mjs
+node scripts/verify-shared-sources.mjs
+node --test scripts/*.test.mjs
 go mod verify
 go test -race -count=1 ./...
+go test -race -count=1 -tags=with_observability_extra ./...
 go vet ./...
+go vet -tags=with_observability_extra ./...
 ```
 
 The management fixtures cover strict shapes, digest validation, grant/revision binding, replay, ambiguous delivery, owner scope, masked SecretRef and unavailable capabilities. Network fixtures cover canonical JSON, stale and future evidence, invalid authority, oversized collections, unknown facts, address scopes and revision determinism. Additional public-library tests exercise real cancellation/drain with injected owner admission, declared-port rejection, owner/intent/operation denial and 13 canonical neutral values.
@@ -30,8 +34,8 @@ Dependency checks allow only the accepted public packages and standard libraries
 
 The shared scheduled-job contract uses the existing `github.com/robfig/cron/v3` v3.0.1 dependency. The harness creates no scheduler or recurring work; its tests run finite jobs with explicit cancellation and deadlines.
 
-The runtime-selection tests use the Product's accepted shared-source pins:
-Host `v0.11.0` and Contracts `v1.0.1`. They call the same `coreruntime.Select` source
+The runtime-selection tests use the shared versions listed in the verified
+Host and Contracts pins. They call the same `coreruntime.Select` source
 used by Panel Local Host. Deterministic adapters supply provider observations,
 bounded member effects and the existing owner lease. Fixtures exercise explicit
 Host/resource/provider identity, expected runtime generation, authorization
@@ -39,7 +43,9 @@ denial, unknown capabilities, concurrent duplicate apply, cancellation,
 verification, before-image recovery and AMBIGUOUS/UNKNOWN results. They do not
 copy the shared apply algorithm or establish actual Node data-plane capability.
 
-Lifecycle fixtures call the same `componenthost.Reconcile`/`Stop` loop with
+The default build omits the Observability Extra implementation; verification checks the
+actual test package graph. With `with_observability_extra`, lifecycle fixtures call
+the same `componenthost.Reconcile`/`Stop` loop with
 the actual pinned Observability Extra `Start`/`Stop` and Host managed-job drain.
 A finite registration adapter dispatches jobs only when a test explicitly asks.
 Cases cover ABSENT, INSTALLED_DISABLED, ENABLED_UNSUPPORTED,

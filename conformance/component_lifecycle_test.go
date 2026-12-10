@@ -1,3 +1,5 @@
+//go:build with_observability_extra
+
 package conformance
 
 import (

@@ -6,7 +6,9 @@
     "contracts.repository": "AviaryDevs/solovey-contracts",
     "host.module": "github.com/AviaryDevs/solovey-host",
     "host.repository": "AviaryDevs/solovey-host",
-    "node.module": "github.com/AviaryDevs/solovey-node"
+    "node.module": "github.com/AviaryDevs/solovey-node",
+    "platform.module": "github.com/AviaryDevs/solovey-platform",
+    "runtime.module": "github.com/AviaryDevs/solovey-runtime"
   },
-  "registryProjectionSHA256": "8e24999dc0e0a10416ffebcb0a7f9a520702dc405788fde0755e64d0c5de270e"
+  "registryProjectionSHA256": "3845d8c29f925d598d232925947c84d8536401581b8764535e0fd9d68c376b84"
 }
