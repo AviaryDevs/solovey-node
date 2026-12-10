@@ -4,8 +4,8 @@ github.com/AviaryDevs/solovey-contracts v1.0.2 h1:GI7m6Sir7gnGSZ9NnVPqXn3pq13b9C
 github.com/AviaryDevs/solovey-contracts v1.0.2/go.mod h1:/sD0TMlT8ySY/shQ+Cj4j8jxD/ZYzfXB0Z+pxaWngoU=
 github.com/AviaryDevs/solovey-host v0.12.11 h1:suyWYsjCXJUEO9GVr4rEAvyVdz0D9DD8yRMO4ASJj4k=
 github.com/AviaryDevs/solovey-host v0.12.11/go.mod h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=
-github.com/AviaryDevs/solovey-platform v0.2.0 h1:UmSSqK9M3fa0zJCRxHUfiQ7+5k9gcN5Gb/LuttldGfY=
-github.com/AviaryDevs/solovey-platform v0.2.0/go.mod h1:aeNnqOzdqmy5+JhZ7UxM54m9QYQi2S7uk4WHgHAs8HA=
+github.com/AviaryDevs/solovey-platform v0.2.1 h1:ip9becITzVGtJwCwYnreUHE5yk1vriR2O7RWEZj4yc0=
+github.com/AviaryDevs/solovey-platform v0.2.1/go.mod h1:aeNnqOzdqmy5+JhZ7UxM54m9QYQi2S7uk4WHgHAs8HA=
 github.com/AviaryDevs/solovey-runtime v0.1.0 h1:Ux2TDoszkpH1WQE4Zxt04yNJSJwgVPNrjR7YJ3/LQik=
 github.com/AviaryDevs/solovey-runtime v0.1.0/go.mod h1:nD4v/IIXpc2hWbhY+FRulZhD7sMCjnbaR0VglvyaA1A=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
