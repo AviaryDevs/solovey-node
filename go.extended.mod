@@ -7,7 +7,7 @@ require (
 	github.com/AviaryDevs/solovey-contracts v1.0.2
     github.com/AviaryDevs/solovey-host v0.12.12
 	github.com/AviaryDevs/solovey-platform v0.3.0
-    github.com/AviaryDevs/solovey-runtime v0.3.0
+    github.com/AviaryDevs/solovey-runtime v0.3.1
 	github.com/robfig/cron/v3 v3.0.1
 )
 
