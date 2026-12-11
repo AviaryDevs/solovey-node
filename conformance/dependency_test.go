@@ -29,6 +29,7 @@ func forbiddenProofImport(dependency string) bool {
 	}[dependency]
 	sharedExecutionFixture := dependency == "github.com/AviaryDevs/solovey-platform/capability" ||
 		dependency == "github.com/AviaryDevs/solovey-platform/mountevidence" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/config/baseconfig" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/rules" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/core/runtime" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/network/planner"
@@ -59,7 +60,7 @@ func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
 			}
 		})
 	}
-	for _, dependency := range []string{publicContractImport, "github.com/AviaryDevs/solovey-host/networkidentity", "github.com/AviaryDevs/solovey-host/hostref", "net/netip", "encoding/json", "testing"} {
+	for _, dependency := range []string{publicContractImport, "github.com/AviaryDevs/solovey-host/networkidentity", "github.com/AviaryDevs/solovey-host/hostref", "github.com/AviaryDevs/solovey-runtime/config/baseconfig", "net/netip", "encoding/json", "testing"} {
 		if forbiddenProofImport(dependency) {
 			t.Fatalf("public/stdlib proof dependency denied: %s", dependency)
 		}

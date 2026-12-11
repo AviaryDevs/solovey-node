@@ -51,10 +51,14 @@ github.com/AviaryDevs/solovey-host v0.12.12 h1:3xU45i8yj6I3iVGkKx8asmStcF9Eo2DMT
 github.com/AviaryDevs/solovey-host v0.12.12/go.mod h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=
 github.com/AviaryDevs/solovey-platform v0.2.1 h1:ip9becITzVGtJwCwYnreUHE5yk1vriR2O7RWEZj4yc0=
 github.com/AviaryDevs/solovey-platform v0.2.1/go.mod h1:aeNnqOzdqmy5+JhZ7UxM54m9QYQi2S7uk4WHgHAs8HA=
+github.com/AviaryDevs/solovey-platform v0.3.0 h1:bKH8M6rGI1fYGEFM4mF0facnx6ySYdcQ+OH91ryFu6k=
+github.com/AviaryDevs/solovey-platform v0.3.0/go.mod h1:aeNnqOzdqmy5+JhZ7UxM54m9QYQi2S7uk4WHgHAs8HA=
 github.com/AviaryDevs/solovey-runtime v0.1.0 h1:Ux2TDoszkpH1WQE4Zxt04yNJSJwgVPNrjR7YJ3/LQik=
 github.com/AviaryDevs/solovey-runtime v0.1.0/go.mod h1:nD4v/IIXpc2hWbhY+FRulZhD7sMCjnbaR0VglvyaA1A=
 github.com/AviaryDevs/solovey-runtime v0.2.1 h1:BJw6TtZWJ1exkn4tYM1eLuR8yWxnGZhOQB5cF+1/N1Y=
 github.com/AviaryDevs/solovey-runtime v0.2.1/go.mod h1:Tk9rWv6/D9eMpVBohwaJ0v5YPqPUGINELEE0Nlp2b6M=
+github.com/AviaryDevs/solovey-runtime v0.3.0 h1:nmWDlVEPQB+Nkrl4wjZsBuVUTyVNoAL7r3DAtHR/uoU=
+github.com/AviaryDevs/solovey-runtime v0.3.0/go.mod h1:Tk9rWv6/D9eMpVBohwaJ0v5YPqPUGINELEE0Nlp2b6M=
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c h1:pxW6RcqyfI9/kWtOwnv/G+AzdKuy2ZrqINhenH4HyNs=
 github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=

@@ -3,9 +3,11 @@
 package conformance
 
 import (
+	"encoding/json"
 	"errors"
 	"testing"
 
+	"github.com/AviaryDevs/solovey-runtime/config/baseconfig"
 	"github.com/AviaryDevs/solovey-runtime/config/rules"
 	coreruntime "github.com/AviaryDevs/solovey-runtime/core/runtime"
 )
@@ -19,7 +21,13 @@ func TestSharedCoreValidatesAppliesAndRecoversOneGeneration(t *testing.T) {
 	})
 	ctx := t.Context()
 
-	invalid := []byte(`{"route":{"rules":[{"type":"logical","mode":"and","rules":[]}]}}`)
+	invalid, err := baseconfig.MergeRuntimeConfig(
+		json.RawMessage(`{"route":{"rules":[{"type":"logical","mode":"and","rules":[]}]}}`),
+		baseconfig.RuntimeSections{},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
 	var finding *rules.RuleConditionError
 	if err := core.Start(invalid); !errors.As(err, &finding) || finding.Finding.Code != "empty_logical_rule" || core.IsRunning() {
 		t.Fatalf("invalid desired state crossed the Runtime validation boundary: %v", err)
@@ -30,15 +38,17 @@ func TestSharedCoreValidatesAppliesAndRecoversOneGeneration(t *testing.T) {
 
 	// Only Core's existing ephemeral loopback control socket is needed. No
 	// inbound, routed traffic, TUN, external DNS query or privileged operation.
-	config := []byte(`{
-		"log":{"disabled":true},
-		"outbounds":[
+	config, err := baseconfig.MergeRuntimeConfig(
+		json.RawMessage(`{"log":{"disabled":true},"route":{"final":"local-choice"}}`),
+		baseconfig.RuntimeSections{Outbounds: json.RawMessage(`[
 			{"type":"direct","tag":"local-direct"},
 			{"type":"block","tag":"local-block"},
 			{"type":"selector","tag":"local-choice","outbounds":["local-direct","local-block"],"default":"local-block"}
-		],
-		"route":{"final":"local-choice"}
-	}`)
+		]`)},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
 	start := func() string {
 		t.Helper()
 		if err := core.Start(config); err != nil {
