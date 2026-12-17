@@ -16,23 +16,44 @@ const publicContractImport = "github.com/AviaryDevs/solovey-contracts/management
 
 func forbiddenProofImport(dependency string) bool {
 	publicHost := map[string]bool{
-		"github.com/AviaryDevs/solovey-host/coreruntime":            true,
-		"github.com/AviaryDevs/solovey-host/componenthost":          true,
-		"github.com/AviaryDevs/solovey-host/networkidentity":        true,
-		"github.com/AviaryDevs/solovey-host/hostref":                true,
-		"github.com/AviaryDevs/solovey-host/auditrecord":            true,
-		"github.com/AviaryDevs/solovey-host/observation":            true,
-		"github.com/AviaryDevs/solovey-host/operationref":           true,
-		"github.com/AviaryDevs/solovey-host/secretref":              true,
-		"github.com/AviaryDevs/solovey-host/scheduler":              true,
-		"github.com/AviaryDevs/solovey-host/componenthost/manifest": true,
+		"github.com/AviaryDevs/solovey-host/coreruntime":                      true,
+		"github.com/AviaryDevs/solovey-host/coreruntime/inboundcontrol":       true,
+		"github.com/AviaryDevs/solovey-host/componenthost":                    true,
+		"github.com/AviaryDevs/solovey-host/componenthost/deploymentidentity": true,
+		"github.com/AviaryDevs/solovey-host/componenthost/resources":          true,
+		"github.com/AviaryDevs/solovey-host/networkidentity":                  true,
+		"github.com/AviaryDevs/solovey-host/network/intent":                   true,
+		"github.com/AviaryDevs/solovey-host/network/planning":                 true,
+		"github.com/AviaryDevs/solovey-host/hostref":                          true,
+		"github.com/AviaryDevs/solovey-host/auditrecord":                      true,
+		"github.com/AviaryDevs/solovey-host/observation":                      true,
+		"github.com/AviaryDevs/solovey-host/operationref":                     true,
+		"github.com/AviaryDevs/solovey-host/secretref":                        true,
+		"github.com/AviaryDevs/solovey-host/scheduler":                        true,
+		"github.com/AviaryDevs/solovey-host/resourcepressure":                 true,
+		"github.com/AviaryDevs/solovey-host/componenthost/manifest":           true,
+		"github.com/AviaryDevs/solovey-host/subscriptions/canonical":          true,
+		"github.com/AviaryDevs/solovey-host/subscriptions/parseport":          true,
 	}[dependency]
 	sharedExecutionFixture := dependency == "github.com/AviaryDevs/solovey-platform/capability" ||
+		dependency == "github.com/AviaryDevs/solovey-platform/brokerstate" ||
+		dependency == "github.com/AviaryDevs/solovey-platform/containerfacts" ||
 		dependency == "github.com/AviaryDevs/solovey-platform/mountevidence" ||
+		dependency == "github.com/AviaryDevs/solovey-platform/memoryevidence" ||
+		dependency == "github.com/AviaryDevs/solovey-platform/network/localevidence" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/baseconfig" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/rules" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/config/semanticjson" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/entityapply" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/failover" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/inboundmutation" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/inboundshape" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/resourceinventory" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/restart" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/core/runtime" ||
-		dependency == "github.com/AviaryDevs/solovey-runtime/network/planner"
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/transportshape" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/network/planner" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/subscriptions/parser"
 	componentFixture := dependency == "github.com/AviaryDevs/solovey-component-observability-extra" || dependency == "github.com/robfig/cron/v3"
 	if dependency != publicContractImport && !publicHost && !componentFixture && !sharedExecutionFixture && strings.Contains(strings.Split(dependency, "/")[0], ".") {
 		return true
@@ -42,14 +63,19 @@ func forbiddenProofImport(dependency string) bool {
 }
 
 func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
+	// Construct negative fixtures separately from the real source references.
+	owner := "github.com/AviaryDevs/"
 	for _, dependency := range []string{
 		"github.com/AviaryDevs/solovey-ui/internal/secrets",
 		"github.com/AviaryDevs/solovey-ui/service",
 		"github.com/AviaryDevs/solovey-ui/database",
+		"github.com/AviaryDevs/solovey-backend/storage/model",
+		owner + "solovey-frontend",
 		"github.com/AviaryDevs/solovey-contracts/internal/private",
 		"github.com/AviaryDevs/solovey-host/internal/private",
 		"github.com/AviaryDevs/solovey-host/componentkit/telegram",
 		"github.com/AviaryDevs/solovey-component-observability-extra/internal/private",
+		owner + "solovey-component-remote-outbound-subscriptions",
 		"github.com/AviaryDevs/solovey-platform/internal/private",
 		"github.com/AviaryDevs/solovey-runtime/internal/private",
 		"example.invalid/other-module", "net", "net/http", "os/exec", "database/sql", "syscall", "plugin",

@@ -2,10 +2,10 @@
   "schema": "solovey.host.consumer-pin/v1",
   "canonicalRepository": "AviaryDevs/solovey-host",
   "module": "github.com/AviaryDevs/solovey-host",
-  "version": "v0.12.17",
-  "sourceCommit": "e911e4e4f2f54542e90ec434b366f07f53a84ed7",
-  "sourceTree": "66e6a567c2c685edeb45149947a24299e48d5e8f",
-  "moduleChecksum": "h1:M4/mqQpQVDqkHlWgGIOh73Naol8yxq/Yb67Uqq7gk1M=",
+  "version": "v0.12.18",
+  "sourceCommit": "7f5fdf81eef26e3286b6bc99b5037f0847432810",
+  "sourceTree": "1be05cb286c0541d610897d05934857f14d666bd",
+  "moduleChecksum": "h1:ladBKXLAAGvHieALlKD4j3xVz2fjhvFXp/l/2lT9JDk=",
   "goModChecksum": "h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=",
   "fixturesSHA256": "ff83fc9c0b5a7d64d35d37ede09b530aafa07d3fe420e3e0bd055278c15b8eb3",
   "valuesSHA256": "1d4d7f29ba8c1f3c57fd2c66ee3423ea45efe3947686f5c53de753362b865a0c",
@@ -40,7 +40,8 @@
     "subscriptions/clientfacts",
     "subscriptions/protocoldefaults",
     "subscriptions/parseport",
-    "jsonvalue"
+    "jsonvalue",
+    "resourcepressure"
   ],
   "dependencies": {
     "github.com/robfig/cron/v3": "v3.0.1"
@@ -71,7 +72,12 @@
     "redact/redact.go": "57324fa334cf73a37d3a61e1d54c20f8f2cbe53e6227095dd4cce613223e834c",
     "scheduler/managed_job.go": "e64309aedf5b9ef26724d1df3d586c0c898c0df4eb434183abf0b56d2c436f02",
     "secretref/reference.go": "33ef430b1c23bcb7c60967fb36b26ae908ab34c2ee81e82203944afa4bf125fb",
-    "componenthost/reconcile.go": "dc046dd60b198b75e9237882be58ead154d61a339fcb8cb17e3dc892cab3d3be",
+    "componenthost/reconcile.go": "bc492e8a0dc757fbf48564ddeb96a68310cf28e5ebf393bc44e7715cb2d04394",
+    "componenthost/registry.go": "7e1856b0269e9e59fd2aeed8fa3046ade9f217d70872a571e76266d55d773dd4",
+    "componenthost/supervisor.go": "d9ce5de34f15f804dff24bf5ca6ce549ba9a58a673a51afc98bf495bc16f9bf6",
+    "componenthost/lifecycle_observations.go": "52122e7b53a6ed7df3efb7098b2b84943a10a74ff72f898753d22a8505ebab08",
+    "componenthost/supervisor_removal.go": "c0d7d1578ffb937f60cfcac041ee84c6353777fb2689baf6bd9d6e1edba74b09",
+    "resourcepressure/pressure.go": "7dca3b18b5acc3554db012e93cf58c4a6c28f7df78b627941eeca6715ee5a12a",
     "coreruntime/selection.go": "7b3d9bf67ddf9aa9bdaa5d9fff9f219f9daec01aaf1ab803886e4969e82b4159",
     "componenthost/durable/ports.go": "0b3205e8bd030d0355fda8bad25ebe2b7dff8e098d0a832f1657ba1f6d605c59",
     "componenthost/durable/ports_test.go": "ea58cd833e418bb5007c9ebb8954ce30890cb89b81a9860b6f4da6d5c79b6905",

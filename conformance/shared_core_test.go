@@ -3,12 +3,18 @@
 package conformance
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"slices"
 	"testing"
+	"time"
 
 	"github.com/AviaryDevs/solovey-runtime/config/baseconfig"
 	"github.com/AviaryDevs/solovey-runtime/config/rules"
+	"github.com/AviaryDevs/solovey-runtime/core/entityapply"
+	"github.com/AviaryDevs/solovey-runtime/core/restart"
 	coreruntime "github.com/AviaryDevs/solovey-runtime/core/runtime"
 )
 
@@ -93,15 +99,43 @@ func TestSharedCoreValidatesAppliesAndRecoversOneGeneration(t *testing.T) {
 	if status := core.RuntimeStatus(ctx); status.Generation != first {
 		t.Fatalf("hot apply changed Core generation: %+v", status)
 	}
-	if err := core.Stop(); err != nil {
-		t.Fatal(err)
+	var plan entityapply.Plan
+	plan.MergeOutboundChange(&entityapply.Change{ReloadIDs: []uint{5, 5}})
+	serial := restart.NewManager(time.Second, nil)
+	var second string
+	partialCalls, recoveries := 0, 0
+	apply := func() error {
+		return entityapply.ApplyCommitted(plan, entityapply.CommittedCore{
+			IsRunning: core.IsRunning,
+			Start:     func() error { return core.Start(config) },
+			ApplyObjects: func(changes entityapply.Changes) error {
+				if !slices.Equal(changes.Outbounds.ReloadIDs, []uint{5}) {
+					t.Fatalf("committed reload identity was not retained: %+v", changes)
+				}
+				partialCalls++
+				// The fixture's admitted store cannot supply a usable partial row.
+				return core.AddOutbound([]byte(`{"type":"unsupported-fixture","tag":"invalid-partial"}`))
+			},
+			Restart: func() error {
+				recoveries++
+				if err := core.Stop(); err != nil {
+					return err
+				}
+				if _, err := core.Groups(ctx, first); !errors.Is(err, coreruntime.ErrCoreUnavailable) {
+					return fmt.Errorf("stopped generation still readable: %v", err)
+				}
+				second = start()
+				return nil
+			},
+		})
 	}
-	if _, err := core.Groups(ctx, first); !errors.Is(err, coreruntime.ErrCoreUnavailable) {
-		t.Fatalf("stopped generation still readable: %v", err)
+	canceled, cancel := context.WithCancel(ctx)
+	cancel()
+	if err := serial.RunBlockingContext(canceled, apply); !errors.Is(err, context.Canceled) || partialCalls != 0 || recoveries != 0 {
+		t.Fatalf("canceled ownership wait crossed the apply boundary: %v", err)
 	}
-	second := start()
-	if second == first {
-		t.Fatal("recovery reused a retired generation")
+	if err := serial.RunBlockingContext(ctx, apply); err != nil || partialCalls != 1 || recoveries != 1 || second == "" || second == first {
+		t.Fatalf("committed change did not recover exactly once: prior=%s current=%s apply=%d recovery=%d err=%v", first, second, partialCalls, recoveries, err)
 	}
 	if _, err := core.Groups(ctx, first); !errors.Is(err, coreruntime.ErrStaleGeneration) {
 		t.Fatalf("retired Core generation remained addressable after recovery: %v", err)
