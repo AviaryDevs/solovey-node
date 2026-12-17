@@ -2,10 +2,10 @@
   "schema": "solovey.host.consumer-pin/v1",
   "canonicalRepository": "AviaryDevs/solovey-host",
   "module": "github.com/AviaryDevs/solovey-host",
-  "version": "v0.12.13",
-  "sourceCommit": "d5fa459617bd97d7b2f6af6da0b7fa5cdff79611",
-  "sourceTree": "4232e048abf15d8252174a9fd1b45931b2ed49c5",
-  "moduleChecksum": "h1:9iodb3GW+DE7FEQL4heNvD8Shvh3xTBRQy8WnV04+Rg=",
+  "version": "v0.12.14",
+  "sourceCommit": "0993eb644c34bb3ec4073e2810db6410fadc6a64",
+  "sourceTree": "9ed2287b3fad6c357d09708826b8c00e5d520757",
+  "moduleChecksum": "h1:b2oEUJCEo1+Fo9oceRXSXu53gXpFOv6ofKB7ef5qvaM=",
   "goModChecksum": "h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=",
   "fixturesSHA256": "ff83fc9c0b5a7d64d35d37ede09b530aafa07d3fe420e3e0bd055278c15b8eb3",
   "valuesSHA256": "1d4d7f29ba8c1f3c57fd2c66ee3423ea45efe3947686f5c53de753362b865a0c",
@@ -163,6 +163,12 @@
     "jsonvalue/shape.go": "ff734f21a18b64eac684becacdba557a7084496467c96ceebfad86399f46c5ab",
     "jsonvalue/shape_test.go": "a0b1ddfa4604f9627e262e40938897dc59ba7b2649a0bd186aaf0817042d9f8e",
     "jsonvalue/strict.go": "9a4bd0e063b4054fc027356128025941df2dca42896eeaaa1e70bc62e423318f",
-    "jsonvalue/strict_test.go": "43f933c3737c4ba319e0c6334fb005c1852372cef1686bbb39a4df72d512f8a6"
+    "jsonvalue/strict_test.go": "43f933c3737c4ba319e0c6334fb005c1852372cef1686bbb39a4df72d512f8a6",
+    "componenthost/health/registry.go": "dab77fc583b5804d06fd8ee2e177521df7c111456562cab964b0cc89900e28cd",
+    "componenthost/health/registry_requirement.go": "aa620a92606738b51036a263776d551efd1a8071936c5e147a538e6b6a5d92cc",
+    "componenthost/health/registry_test.go": "bea8fdf6b2f23a8f2f79e4ae52d300fe7e911d17fc485d445bd319d3eb697bff",
+    "componenthost/health/registry_requirement_test.go": "60ade6d3cb78e3e3bccb978933a567a45666e8b2198e21858666e7f0a1ec9b23",
+    "componenthost/hostsurface/registry.go": "557513699a422bd7fe96ab0cd1238a8217bdb27506d41e2a07c39bfa874b7518",
+    "componenthost/hostsurface/registry_test.go": "4e0adccf41574c6c1c939ff469a1d9bfbe5a3a258276bf86bcdd616831503db1"
   }
 }
