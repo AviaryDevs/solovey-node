@@ -36,6 +36,7 @@ func forbiddenProofImport(dependency string) bool {
 		"github.com/AviaryDevs/solovey-host/subscriptions/parseport":          true,
 	}[dependency]
 	sharedExecutionFixture := dependency == "github.com/AviaryDevs/solovey-platform/capability" ||
+		dependency == "github.com/AviaryDevs/solovey-platform/brokerstate" ||
 		dependency == "github.com/AviaryDevs/solovey-platform/containerfacts" ||
 		dependency == "github.com/AviaryDevs/solovey-platform/mountevidence" ||
 		dependency == "github.com/AviaryDevs/solovey-platform/memoryevidence" ||
