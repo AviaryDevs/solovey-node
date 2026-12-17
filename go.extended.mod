@@ -5,7 +5,7 @@ go 1.26.11
 require (
 	github.com/AviaryDevs/solovey-component-observability-extra v0.1.2
 	github.com/AviaryDevs/solovey-contracts v1.0.2
-	github.com/AviaryDevs/solovey-host v0.12.13
+	github.com/AviaryDevs/solovey-host v0.12.14
 	github.com/AviaryDevs/solovey-platform v0.3.7
 	github.com/AviaryDevs/solovey-runtime v0.3.4
 	github.com/robfig/cron/v3 v3.0.1
