@@ -4,7 +4,10 @@ import (
 	"errors"
 	"testing"
 
+	"github.com/AviaryDevs/solovey-host/componenthost/resources"
 	"github.com/AviaryDevs/solovey-host/hostref"
+	"github.com/AviaryDevs/solovey-host/network/intent"
+	"github.com/AviaryDevs/solovey-host/network/planning"
 	"github.com/AviaryDevs/solovey-host/networkidentity"
 	"github.com/AviaryDevs/solovey-platform/capability"
 	"github.com/AviaryDevs/solovey-runtime/network/planner"
@@ -70,4 +73,31 @@ func TestSharedPlannerFencesLocalCandidate(t *testing.T) {
 	}
 	rollback.CheckpointDigest = "invalid-before-image-digest"
 	assertConflict(planner.CheckRollback(rollback), planner.InvalidIntent)
+}
+
+func TestSharedProtectionPlannerAcceptsHostContractWithoutComponent(t *testing.T) {
+	revision := networkidentity.Revision
+	binding := intent.ResourceBinding{ResourceRef: "core:inbound:fixture", Owner: "inbounds", DesiredRevision: revision("inbound"), EndpointRevision: revision("listener")}
+	input := intent.Intent{HostRef: hostref.Local(), Owner: "server-protection", ResourceRef: planning.ProtectionResourceRef,
+		DesiredRevision: revision("policy"), InputRevision: revision("input"), Purpose: "protection_enforcement", Resources: []intent.ResourceBinding{binding}}
+	facts := planning.Facts{HostRef: input.HostRef, Revision: revision("inventory"), CapabilityRevision: revision("adapter"), InventoryComplete: true,
+		Capability: planning.CapabilityFact{Availability: planning.CapabilityAvailable, Backend: "closed-nft-adapter", Reason: "fixture"}, Resources: input.Resources}
+	port := planner.ProtectionPort{}
+	plan, err := port.CompileProtection(intent.ProtectionEnforcementIntent{Binding: input, ArtifactRevision: input.DesiredRevision, Mode: planning.ProtectionEndpointMode,
+		Limits: intent.ProtectionLimits{MaxElements: 4096, DefaultTTLSeconds: 14400, MaxTTLSeconds: 86400},
+		Rates:  intent.ProtectionRates{Gray: intent.PacketLimit{Rate: 5, Burst: 10}, Rate: intent.PacketLimit{Rate: 20, Burst: 40}, Quarantine: intent.PacketLimit{Rate: 2, Burst: 4}},
+		Endpoints: []intent.ProtectionEndpoint{{Binding: binding, Key: resources.PublicEndpointKey{Network: resources.NetworkTCP,
+			AddressFamily: resources.AddressFamilyIPv4, BindAddress: "127.0.0.1", Port: 8443}}}}, facts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	digest := revision("candidate")
+	receipt, err := port.Accept(plan, facts, digest)
+	if err != nil || receipt.PlanRevision() != plan.Revision() || port.CheckAccepted(receipt, facts, digest) != nil {
+		t.Fatalf("shared port did not preserve accepted candidate identity: %v", err)
+	}
+	var conflict *planning.Conflict
+	if err := port.CheckAccepted(struct{ planning.Accepted }{receipt}, facts, digest); !errors.As(err, &conflict) || conflict.Reason != planning.CandidateChanged {
+		t.Fatalf("lookalike receipt was not rejected: %v", err)
+	}
 }

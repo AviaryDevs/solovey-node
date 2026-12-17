@@ -132,8 +132,12 @@ function verify(modfile = 'go.mod', tags = commonTags) {
     const result = go('list', '-mod=readonly', flag, '-deps', '-test', '-race', `-tags=${profileTags}`, '-f', '{{.ImportPath}}{{with .Module}} {{.Path}}{{end}}', './...')
     const dependencies = result.split(/\r?\n/).map((line) => line.split(' '))
     const packages = new Set(dependencies.map(([name]) => name))
-    assert.ok(packages.has(`${runtime}/core/runtime`) && packages.has(`${runtime}/network/planner`), 'missing real shared Core or Planner')
-    assert.ok(packages.has(`${sourceReference('platform.module')}/capability`), 'missing real shared Platform')
+    for (const ownerPackage of ['core/runtime', 'core/entityapply', 'core/restart', 'core/inboundshape', 'core/failover', 'network/planner']) {
+      assert.ok(packages.has(`${runtime}/${ownerPackage}`), `missing shared Runtime implementation: ${ownerPackage}`)
+    }
+    for (const ownerPackage of ['capability', 'brokerstate']) {
+      assert.ok(packages.has(`${sourceReference('platform.module')}/${ownerPackage}`), `missing shared Platform implementation: ${ownerPackage}`)
+    }
     validateComponentGraph(dependencies.map((fields) => fields.at(-1)), selected)
   }
   console.log(JSON.stringify({status: 'PASS', modfile, tags, provider: {path: engineSource.Path, version: engineSource.Version, sum: engineSource.Sum}, selected: Object.fromEntries(requirements), compositions: ['minimal', 'observability-extra']}))

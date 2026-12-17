@@ -6,7 +6,7 @@ This repository contains independent conformance and shared-library qualificatio
 
 - [Solovey Contracts](https://github.com/AviaryDevs/solovey-contracts) owns the `solovey.management/v1` schema, codec, generator and 115 golden management cases.
 - [Solovey Host](https://github.com/AviaryDevs/solovey-host) provides Local Host/Network Identity algorithms, declared component descriptors and capabilities, scheduled-job cancellation/drain and scoped secret/operation-reference values. Neutral audit and observation projections retain their existing JSON representation.
-- [Solovey Platform](https://github.com/AviaryDevs/solovey-platform) supplies read-only Linux mount observation. [Solovey Runtime](https://github.com/AviaryDevs/solovey-runtime) supplies the real network plan, candidate fence, rollback checks and embedded Core lifecycle. Both are independently resolved from each build's selected module file and checked against its sums.
+- [Solovey Platform](https://github.com/AviaryDevs/solovey-platform) supplies read-only Linux observations and admitted operation dispatch. The dispatcher witness uses a private test journal, without any socket or privileged service. [Solovey Runtime](https://github.com/AviaryDevs/solovey-runtime) supplies the real network plan, candidate fence, rollback checks and embedded Core lifecycle. Both are independently resolved from each build's selected module file and checked against its sums.
 - [Observability Extra](https://github.com/AviaryDevs/solovey-component-observability-extra) supplies the accepted real sampling Component lifecycle for finite fixture execution. Its immutable source is recorded in `host/COMPONENT_PIN.json`.
 
 Immutable module versions, source commits and normal Go checksums are recorded in `contracts/PIN.json` and `host/PIN.json`. The harness calls those public packages directly. Read-only fixtures are verified against the resolved modules; no Panel private implementation is imported.
@@ -44,13 +44,19 @@ verification, before-image recovery and AMBIGUOUS/UNKNOWN results. They do not
 copy the shared apply algorithm or establish actual Node data-plane capability.
 Separate Core cases assemble valid and invalid desired state through the same
 Runtime configuration owner as Panel. They exercise rejection, read a live
-provider group, apply and remove a local outbound, stop and recover from the
-original configuration, and reject a stale generation after recovery. They
+provider group, apply and remove a local outbound, recover a failed partial
+application under the shared restart manager, and reject a stale generation after recovery. They
 run against both immutable Core providers, with no data-plane traffic.
+Typed inbound and failover witnesses use bounded fixture ports. They verify
+digest matching and redaction, selected-member changes, and the all-down edge
+without admitting an external probe. Pressure and Linux observations run
+without Panel thresholds, storage, or an observation service.
+The common subscription parser is exercised through the Host parse port on
+supplied bytes, without a fetcher, Panel publishing or any optional component.
 
 The default build omits the Observability Extra implementation; verification checks the
 actual test package graph. With `with_observability_extra`, lifecycle fixtures call
-the same `componenthost.Reconcile`/`Stop` loop with
+the same Host `componenthost.Registry` and `Supervisor` as Panel with
 the actual pinned Observability Extra `Start`/`Stop` and Host managed-job drain.
 A finite registration adapter dispatches jobs only when a test explicitly asks.
 Cases cover ABSENT, INSTALLED_DISABLED, ENABLED_UNSUPPORTED,
