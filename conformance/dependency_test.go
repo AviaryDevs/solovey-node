@@ -63,19 +63,19 @@ func forbiddenProofImport(dependency string) bool {
 }
 
 func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
-	frontendModule := "github.com/AviaryDevs/solovey-" + "frontend"
-	remoteSubscriptionsModule := "github.com/AviaryDevs/solovey-component-" + "remote-outbound-subscriptions"
+	// Construct negative fixtures separately from the real source references.
+	owner := "github.com/AviaryDevs/"
 	for _, dependency := range []string{
 		"github.com/AviaryDevs/solovey-ui/internal/secrets",
 		"github.com/AviaryDevs/solovey-ui/service",
 		"github.com/AviaryDevs/solovey-ui/database",
 		"github.com/AviaryDevs/solovey-backend/storage/model",
-		frontendModule,
+		owner + "solovey-frontend",
 		"github.com/AviaryDevs/solovey-contracts/internal/private",
 		"github.com/AviaryDevs/solovey-host/internal/private",
 		"github.com/AviaryDevs/solovey-host/componentkit/telegram",
 		"github.com/AviaryDevs/solovey-component-observability-extra/internal/private",
-		remoteSubscriptionsModule,
+		owner + "solovey-component-remote-outbound-subscriptions",
 		"github.com/AviaryDevs/solovey-platform/internal/private",
 		"github.com/AviaryDevs/solovey-runtime/internal/private",
 		"example.invalid/other-module", "net", "net/http", "os/exec", "database/sql", "syscall", "plugin",
