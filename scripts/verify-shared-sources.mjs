@@ -132,7 +132,7 @@ function verify(modfile = 'go.mod', tags = commonTags) {
     const result = go('list', '-mod=readonly', flag, '-deps', '-test', '-race', `-tags=${profileTags}`, '-f', '{{.ImportPath}}{{with .Module}} {{.Path}}{{end}}', './...')
     const dependencies = result.split(/\r?\n/).map((line) => line.split(' '))
     const packages = new Set(dependencies.map(([name]) => name))
-    for (const ownerPackage of ['config/protocol', 'core/runtime', 'core/entityapply', 'core/restart', 'core/inboundshape', 'core/failover', 'network/planner', 'subscriptions/external']) {
+    for (const ownerPackage of ['config/candidate', 'config/entityprojection', 'config/protocol', 'core/configcheck', 'core/runtime', 'core/entityapply', 'core/restart', 'core/inboundshape', 'core/failover', 'network/planner', 'subscriptions/external']) {
       assert.ok(packages.has(`${runtime}/${ownerPackage}`), `missing shared Runtime implementation: ${ownerPackage}`)
     }
     assert.ok(packages.has(`${sourceReference('host.module')}/componenthost/managementevidence`), 'missing shared Host management evidence')

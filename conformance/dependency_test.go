@@ -44,9 +44,13 @@ func forbiddenProofImport(dependency string) bool {
 		dependency == "github.com/AviaryDevs/solovey-platform/memoryevidence" ||
 		dependency == "github.com/AviaryDevs/solovey-platform/network/localevidence" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/baseconfig" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/config/candidate" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/config/entityprojection" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/protocol" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/rules" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/semanticjson" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/config/tagrefs" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/core/configcheck" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/core/entityapply" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/core/failover" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/core/inboundmutation" ||
