@@ -42,8 +42,10 @@ Host/resource/provider identity, expected runtime generation, authorization
 denial, unknown capabilities, concurrent duplicate apply, cancellation,
 verification, before-image recovery and AMBIGUOUS/UNKNOWN results. They do not
 copy the shared apply algorithm or establish actual Node data-plane capability.
-Separate Core cases assemble valid and invalid desired state through the same
-Runtime configuration owner as Panel. They exercise rejection, read a live
+Separate Core cases prepare desired rows through the same `config/candidate`,
+`config/entityprojection` and linked-provider `core/configcheck` as Panel.
+An in-memory source proves that an unavailable group is omitted and a reference
+to it fails before rendering, without changing desired state. Other cases read a live
 provider group, apply and remove a local outbound, recover a failed partial
 application under the shared restart manager, and reject a stale generation after recovery. They
 run against both immutable Core providers, with no data-plane traffic.
