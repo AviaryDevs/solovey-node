@@ -5,9 +5,9 @@ go 1.26.11
 require (
 	github.com/AviaryDevs/solovey-component-observability-extra v0.1.2
 	github.com/AviaryDevs/solovey-contracts v1.0.2
-	github.com/AviaryDevs/solovey-host v0.12.18
-	github.com/AviaryDevs/solovey-platform v0.3.13
-	github.com/AviaryDevs/solovey-runtime v0.3.10
+	github.com/AviaryDevs/solovey-host v0.12.20
+	github.com/AviaryDevs/solovey-platform v0.3.14
+	github.com/AviaryDevs/solovey-runtime v0.3.12
 	github.com/robfig/cron/v3 v3.0.1
 )
 
@@ -96,6 +96,7 @@ require (
 	github.com/sagernet/tailscale v1.102.1-sing-box-1.14-mod.5 // indirect
 	github.com/sagernet/wireguard-go v0.0.7 // indirect
 	github.com/sagernet/ws v0.0.0-20231204124109-acfe8907c854 // indirect
+	github.com/shirou/gopsutil/v4 v4.26.11 // indirect
 	github.com/tailscale/certstore v0.1.1-0.20260409135935-3638fb84b77d // indirect
 	github.com/tailscale/go-winio v0.0.0-20231025203758-c4f33415bf55 // indirect
 	github.com/tailscale/hujson v0.0.0-20260302212456-ecc657c15afd // indirect
