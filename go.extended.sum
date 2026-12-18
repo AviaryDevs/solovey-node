@@ -61,6 +61,8 @@ github.com/AviaryDevs/solovey-host v0.12.17 h1:M4/mqQpQVDqkHlWgGIOh73Naol8yxq/Yb
 github.com/AviaryDevs/solovey-host v0.12.17/go.mod h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=
 github.com/AviaryDevs/solovey-host v0.12.18 h1:ladBKXLAAGvHieALlKD4j3xVz2fjhvFXp/l/2lT9JDk=
 github.com/AviaryDevs/solovey-host v0.12.18/go.mod h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=
+github.com/AviaryDevs/solovey-host v0.12.20 h1:J/Ac6SuMTGUbePYSf9mzzcT3NQ42WUiu6JwMgScaUOE=
+github.com/AviaryDevs/solovey-host v0.12.20/go.mod h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=
 github.com/AviaryDevs/solovey-platform v0.2.1 h1:ip9becITzVGtJwCwYnreUHE5yk1vriR2O7RWEZj4yc0=
 github.com/AviaryDevs/solovey-platform v0.2.1/go.mod h1:aeNnqOzdqmy5+JhZ7UxM54m9QYQi2S7uk4WHgHAs8HA=
 github.com/AviaryDevs/solovey-platform v0.3.0 h1:bKH8M6rGI1fYGEFM4mF0facnx6ySYdcQ+OH91ryFu6k=
@@ -85,6 +87,8 @@ github.com/AviaryDevs/solovey-platform v0.3.12 h1:AnOJXKVzbvGuU/7S4libDPfe0uZpBP
 github.com/AviaryDevs/solovey-platform v0.3.12/go.mod h1:tVs2Z2onUYtVqowrMWSyDhK9yHv4T7fpPussFIxlpmU=
 github.com/AviaryDevs/solovey-platform v0.3.13 h1:rAEYAcOTTOwg7hRcFZFR831qswUqlKGducHdMEpaaos=
 github.com/AviaryDevs/solovey-platform v0.3.13/go.mod h1:jCV82DvZEEIsgNS42c4TEZoAhskWdl+eMs7nJ1idGpw=
+github.com/AviaryDevs/solovey-platform v0.3.14 h1:dZYSeX9voL755qK+NZWSGb19/jGscDH4GPJspmLow1M=
+github.com/AviaryDevs/solovey-platform v0.3.14/go.mod h1:jCV82DvZEEIsgNS42c4TEZoAhskWdl+eMs7nJ1idGpw=
 github.com/AviaryDevs/solovey-runtime v0.1.0 h1:Ux2TDoszkpH1WQE4Zxt04yNJSJwgVPNrjR7YJ3/LQik=
 github.com/AviaryDevs/solovey-runtime v0.1.0/go.mod h1:nD4v/IIXpc2hWbhY+FRulZhD7sMCjnbaR0VglvyaA1A=
 github.com/AviaryDevs/solovey-runtime v0.2.1 h1:BJw6TtZWJ1exkn4tYM1eLuR8yWxnGZhOQB5cF+1/N1Y=
@@ -107,6 +111,8 @@ github.com/AviaryDevs/solovey-runtime v0.3.9 h1:GBCsUKX9hAfJFxWac7ztimXLCZUjsYj8
 github.com/AviaryDevs/solovey-runtime v0.3.9/go.mod h1:47MRqYorSgSpfeIodfofjgkCbb9QxkQogYh/wWghXxI=
 github.com/AviaryDevs/solovey-runtime v0.3.10 h1:ttI7sg/YJxc5JFwODYVYpjpF4clxqCOpMaw2BFlj+1s=
 github.com/AviaryDevs/solovey-runtime v0.3.10/go.mod h1:47MRqYorSgSpfeIodfofjgkCbb9QxkQogYh/wWghXxI=
+github.com/AviaryDevs/solovey-runtime v0.3.12 h1:bQzM8F58WKwVaNM74hQJhPiKl5KtTJl4aZBoWaZ2QyA=
+github.com/AviaryDevs/solovey-runtime v0.3.12/go.mod h1:47MRqYorSgSpfeIodfofjgkCbb9QxkQogYh/wWghXxI=
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c h1:pxW6RcqyfI9/kWtOwnv/G+AzdKuy2ZrqINhenH4HyNs=
 github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=

@@ -2,10 +2,10 @@
   "schema": "solovey.host.consumer-pin/v1",
   "canonicalRepository": "AviaryDevs/solovey-host",
   "module": "github.com/AviaryDevs/solovey-host",
-  "version": "v0.12.18",
-  "sourceCommit": "7f5fdf81eef26e3286b6bc99b5037f0847432810",
-  "sourceTree": "1be05cb286c0541d610897d05934857f14d666bd",
-  "moduleChecksum": "h1:ladBKXLAAGvHieALlKD4j3xVz2fjhvFXp/l/2lT9JDk=",
+  "version": "v0.12.20",
+  "sourceCommit": "f1d0f8f1dace3ccded0ff4abdb9630f68f22ad24",
+  "sourceTree": "7197bdc23b0be2dc09650d27bcbc7ae74a68faa8",
+  "moduleChecksum": "h1:J/Ac6SuMTGUbePYSf9mzzcT3NQ42WUiu6JwMgScaUOE=",
   "goModChecksum": "h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=",
   "fixturesSHA256": "ff83fc9c0b5a7d64d35d37ede09b530aafa07d3fe420e3e0bd055278c15b8eb3",
   "valuesSHA256": "1d4d7f29ba8c1f3c57fd2c66ee3423ea45efe3947686f5c53de753362b865a0c",
@@ -41,7 +41,9 @@
     "subscriptions/protocoldefaults",
     "subscriptions/parseport",
     "jsonvalue",
-    "resourcepressure"
+    "resourcepressure",
+    "componenthost/backupcodec",
+    "componenthost/migrations"
   ],
   "dependencies": {
     "github.com/robfig/cron/v3": "v3.0.1"
@@ -77,7 +79,7 @@
     "componenthost/supervisor.go": "d9ce5de34f15f804dff24bf5ca6ce549ba9a58a673a51afc98bf495bc16f9bf6",
     "componenthost/lifecycle_observations.go": "52122e7b53a6ed7df3efb7098b2b84943a10a74ff72f898753d22a8505ebab08",
     "componenthost/supervisor_removal.go": "c0d7d1578ffb937f60cfcac041ee84c6353777fb2689baf6bd9d6e1edba74b09",
-    "resourcepressure/pressure.go": "7dca3b18b5acc3554db012e93cf58c4a6c28f7df78b627941eeca6715ee5a12a",
+    "resourcepressure/pressure.go": "48ae75b3e328a46356296cb93b99dc827c0d23adba71c3a2fd5fc1529850d777",
     "coreruntime/selection.go": "7b3d9bf67ddf9aa9bdaa5d9fff9f219f9daec01aaf1ab803886e4969e82b4159",
     "componenthost/durable/ports.go": "0b3205e8bd030d0355fda8bad25ebe2b7dff8e098d0a832f1657ba1f6d605c59",
     "componenthost/durable/ports_test.go": "ea58cd833e418bb5007c9ebb8954ce30890cb89b81a9860b6f4da6d5c79b6905",
@@ -179,6 +181,17 @@
     "componenthost/health/interception_probe_registry.go": "65e3553e37759e53e530f3900efd0f87a67f18e58b1f76f179e5e993e02f0e4b",
     "componenthost/health/local_proxy_probe_registry.go": "b95672cd0b931464b29cbe2e1b17559b7fb686e7982681cb4fa93d4d628e790b",
     "componenthost/health/protocol_probe_registry.go": "5a96643f433f8cb4b0c8f19877bffe326d230a408d5e96e4c6dbe9bdedd65395",
-    "componenthost/publicsurface/observation.go": "01c63d8c154fd13d87b2243cb76b558747ef579d145adadb224acfefdb8e919d"
+    "componenthost/publicsurface/observation.go": "01c63d8c154fd13d87b2243cb76b558747ef579d145adadb224acfefdb8e919d",
+    "componenthost/managementevidence/inventory.go": "fd242b1ec8c34b02bb421607c00720349f982fff41187fd73c1f0d424ba5951a",
+    "componenthost/managementevidence/inventory_test.go": "2a9646f45459c17012df4e8ce6e3e7985b10308311d27890e5961804e69c324e",
+    "componenthost/managementevidence/recovery_test.go": "f5d0382dd8cb57a97186013a2addf17795aefb64ca3283f8b9eed394a843f165",
+    "componenthost/managementevidence/registry.go": "df2423cc7c0edd9992be08e30f32fc96774e426f78bfa1e015cfe4a0cfe23cbb",
+    "resourcepressure/monitor.go": "17a6395bdbc38bc8dea3e65fb1e69cb0e8d07ce38661b85a2a982aab0b59df82",
+    "resourcepressure/monitor_test.go": "82a013940bd56d6bb62c38fb28d4a6c696d471597bd757538b3b86e01777a40e",
+    "componenthost/backupcodec/registry.go": "d7a3ae7b5eeb3743c217715603ad250d724a1ca6f3631d10fcd124211ab66330",
+    "componenthost/backupcodec/registry_test.go": "6d8e91b0a81cdd29e035c6cbad39b6333f3f21d3f36d2a2edb5f68b1fe939664",
+    "componenthost/backupcodec/import_test.go": "1720140e39b0c719382e1dd45f57840c4d20fddbc967dee3f8dbb554c015387a",
+    "componenthost/migrations/lifecycle.go": "c296bc03bd63d417d2a6e539879ca5bb88eae475d20fa54478ce79b40bb51319",
+    "componenthost/migrations/lifecycle_test.go": "3287219dde98cd155e69a8be76f883f79943723e69f27cf1a4f8d0517fc057d4"
   }
 }

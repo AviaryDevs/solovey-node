@@ -20,6 +20,8 @@ func forbiddenProofImport(dependency string) bool {
 		"github.com/AviaryDevs/solovey-host/coreruntime/inboundcontrol":       true,
 		"github.com/AviaryDevs/solovey-host/componenthost":                    true,
 		"github.com/AviaryDevs/solovey-host/componenthost/deploymentidentity": true,
+		"github.com/AviaryDevs/solovey-host/componenthost/hostsurface":        true,
+		"github.com/AviaryDevs/solovey-host/componenthost/managementevidence": true,
 		"github.com/AviaryDevs/solovey-host/componenthost/resources":          true,
 		"github.com/AviaryDevs/solovey-host/networkidentity":                  true,
 		"github.com/AviaryDevs/solovey-host/network/intent":                   true,
@@ -42,6 +44,7 @@ func forbiddenProofImport(dependency string) bool {
 		dependency == "github.com/AviaryDevs/solovey-platform/memoryevidence" ||
 		dependency == "github.com/AviaryDevs/solovey-platform/network/localevidence" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/baseconfig" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/config/protocol" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/rules" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/config/semanticjson" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/core/entityapply" ||
@@ -53,6 +56,7 @@ func forbiddenProofImport(dependency string) bool {
 		dependency == "github.com/AviaryDevs/solovey-runtime/core/runtime" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/core/transportshape" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/network/planner" ||
+		dependency == "github.com/AviaryDevs/solovey-runtime/subscriptions/external" ||
 		dependency == "github.com/AviaryDevs/solovey-runtime/subscriptions/parser"
 	componentFixture := dependency == "github.com/AviaryDevs/solovey-component-observability-extra" || dependency == "github.com/robfig/cron/v3"
 	if dependency != publicContractImport && !publicHost && !componentFixture && !sharedExecutionFixture && strings.Contains(strings.Split(dependency, "/")[0], ".") {
@@ -60,6 +64,17 @@ func forbiddenProofImport(dependency string) bool {
 	}
 	return dependency == "net" || (strings.HasPrefix(dependency, "net/") && dependency != "net/netip") || dependency == "os/exec" ||
 		dependency == "database/sql" || dependency == "syscall" || dependency == "plugin"
+}
+
+func forbiddenImportInSource(name, dependency string) bool {
+	// Only this test drives the shared HTTP transports against local fixtures.
+	if filepath.ToSlash(filepath.Clean(name)) == "../conformance/shared_compatibility_test.go" {
+		switch dependency {
+		case "net", "net/http", "net/http/httptest":
+			return false
+		}
+	}
+	return forbiddenProofImport(dependency)
 }
 
 func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
@@ -91,6 +106,17 @@ func TestDependencyRatchetRejectsPrivateAndExecutionImports(t *testing.T) {
 			t.Fatalf("public/stdlib proof dependency denied: %s", dependency)
 		}
 	}
+	for _, dependency := range []string{"net", "net/http", "net/http/httptest"} {
+		if forbiddenImportInSource("../conformance/shared_compatibility_test.go", dependency) ||
+			!forbiddenImportInSource("../conformance/shared_compatibility.go", dependency) ||
+			!forbiddenImportInSource("../conformance/other_test.go", dependency) {
+			t.Fatalf("loopback test exception is not scoped: %s", dependency)
+		}
+	}
+	if !forbiddenImportInSource("../conformance/shared_compatibility_test.go", "net/rpc") ||
+		!forbiddenImportInSource("../conformance/shared_compatibility_test.go", owner+"solovey-backend/storage/model") {
+		t.Fatal("loopback fixture gained unrelated transport or Panel authority")
+	}
 }
 
 func TestNoPanelDependencyOrProductionEntryPoint(t *testing.T) {
@@ -121,7 +147,7 @@ func TestNoPanelDependencyOrProductionEntryPoint(t *testing.T) {
 			if err != nil {
 				return err
 			}
-			if forbiddenProofImport(dependency) {
+			if forbiddenImportInSource(name, dependency) {
 				t.Fatalf("external/private/production coupling %s: %s", name, dependency)
 			}
 		}

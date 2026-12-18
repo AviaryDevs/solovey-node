@@ -42,13 +42,21 @@ func TestSharedBrokerDispatchWithoutProductService(t *testing.T) {
 	policy := brokerstate.DispatchPolicy{Role: "local-test", BootID: bootID, CapabilityRevision: request.CapabilityRevision, Mutation: true}
 	var dispatcher brokerstate.Dispatcher
 	calls := 0
-	allow := true
+	drains := 0
+	firstRevision := brokerstate.Digest([]byte("initial local fixture authority"))
+	nextRevision := brokerstate.Digest([]byte("next local fixture authority"))
+	authority, err := brokerstate.NewAuthority("local fixture attestor", firstRevision, func() { drains++ })
+	if err != nil {
+		t.Fatal(err)
+	}
+	lease, err := authority.Acquire(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer lease.Release()
 	hooks := brokerstate.DispatchHooks{
 		Recheck: func() error {
-			if !allow {
-				return errors.New("test authority retired")
-			}
-			return nil
+			return lease.WhileCurrent(func() error { return nil })
 		},
 		Begin: func(digest string, at time.Time) (*brokerstate.Response, *brokerstate.Receipt, error) {
 			return journal.Begin(request, brokerstate.Digest([]byte("fixture peer")), digest, at)
@@ -69,7 +77,12 @@ func TestSharedBrokerDispatchWithoutProductService(t *testing.T) {
 	if !replay.OK || !replay.Replay || replay.Receipt == nil || replay.Receipt.ReceiptDigest != first.Receipt.ReceiptDigest || calls != 1 {
 		t.Fatalf("same operation did not replay the owner journal: %+v (calls = %d)", replay, calls)
 	}
-	allow = false
+	lease.Release()
+	rotateContext, cancel := context.WithTimeout(t.Context(), time.Second)
+	defer cancel()
+	if err := authority.Rotate(rotateContext, "new local fixture attestor", nextRevision); err != nil || authority.Revision() != nextRevision || drains != 1 {
+		t.Fatalf("shared authority did not finish bounded rotation: %v (drains = %d)", err, drains)
+	}
 	denied := dispatcher.Dispatch(t.Context(), request, policy, nil, hooks).Response
 	if denied.Code != brokerstate.CodeUnauthorized || denied.Receipt != nil || calls != 1 {
 		t.Fatalf("retired authority got an effect or a receipt: %+v (calls = %d)", denied, calls)
